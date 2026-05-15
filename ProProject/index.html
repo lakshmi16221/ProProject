@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lakshmi Study Garden</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #ffd6e8, #ffeaf4);
+      overflow-x: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+      color: #d63384;
+      font-size: 38px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 18px;
+    }
+
+    .description {
+      text-align: center;
+      max-width: 650px;
+      margin: 15px auto;
+      color: #666;
+      font-size: 15px;
+    }
+
+    /* 📚 SEMESTERS */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      text-align: center;
+      font-size: 20px;
+      color: #d63384;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      background: #ffe4ec;
+    }
+
+    /* 🏆 TOPPERS LOVE U*/
+    .topper-section {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .topper-btn {
+      padding: 12px 25px;
+      border-radius: 25px;
+      background: linear-gradient(to right, #ff9acb, #ffb6d9);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .topper-btn:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #888;
+    }
+
+    /* 🌸 FLOWERS */
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 20px;
+      animation: fall linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🌸 Lakshmi Study Garden</h1>
+
+<p class="subtitle">CSE | KSRMCE 💻💕</p>
+
+<p class="description">
+  Your aesthetic study space 🌷  
+  Select your semester and open question papers ✨
+</p>
+
+<!-- 📚 SEMESTERS -->
+<div class="container">
+  <div class="card" onclick="openPDF('https://ksrmce.ac.in/demo1/csedept/I%20SEM%20(R20UG)%20REGULAR%20&%20SUPPLE%20EXAMS%20FEBRUARY%202023_0001.pdf')">🌼 Semester 1</div>
+
+  <div class="card" onclick="openPDF('https://ksrmce.ac.in/demo1/Examsection/Qpapers/B.Tech%20II%20Sem%20(R23UG)%20Regular%20July%202024.pdf')">🌸 Semester 2</div>
+
+  <div class="card" onclick="openPDF('https://ksrmce.ac.in/demo1/csedept/III%20SEM%20(R20UG)%20REGULAR%20&%20SUPPLE%20EXAMS%20MARCH%202023_0001.pdf')">🌷 Semester 3</div>
+
+  <div class="card" onclick="openPDF('https://ksrmce.ac.in/demo1/Examsection/Qpapers/B.Tech%20IV%20SEM(R20UG)%20REG_SUPPLY_JULY_2024_0001.pdf')">🌹 Semester 4</div>
+
+  <div class="card" onclick="openPDF('https://ksrmce.ac.in/demo1/csedept/V%20SEM%20(R20UG)%20REGULAR%20EXAMS%20JAN-FEB%202023_0001.pdf')">🌺 Semester 5</div>
+
+  <div class="card" onclick="openPDF('https://ksrmce.ac.in/demo1/Examsection/Qpapers/B.Tech%20VI%20SEM(R20UG)%20REG_SUPPLY_JULY_2024_0001.pdf')">🌻 Semester 6</div>
+
+  <div class="card" onclick="openPDF('https://ksrmce.ac.in/demo1/csedept/VII%20SEM%20(R18UG)%20REGULAR%20&%20SUPPLE%20EXAMS%20JANUARY%202023_0001.pdf')">💐 Semester 7</div>
+
+  <div class="card" onclick="openPDF('https://ksrmce.ac.in/demo1/Examsection/Qpapers/VIII%20Sem%20(R18UG)%20Reg%20&%20Supple%20Exams%20May%202023.pdf')">🌼 Semester 8</div>
+</div>
+
+<!-- 🏆 TOPPERS -->
+<div class="topper-section">
+  <button class="topper-btn" onclick="goToToppers()">🏆 View Toppers List</button>
+</div>
+
+<footer>
+  Made with 💖 by Lakshmi
+</footer>
+
+<script>
+  // 🌸 FLOWERS
+  const flowers = ["🌸","🌺","🌷","🌼"];
+  setInterval(() => {
+    const f = document.createElement("div");
+    f.className = "flower";
+    f.innerText = flowers[Math.floor(Math.random()*flowers.length)];
+    f.style.left = Math.random()*100 + "vw";
+    f.style.animationDuration = (3 + Math.random()*5) + "s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),8000);
+  }, 500);
+
+  // 📄 OPEN PDF
+  function openPDF(link) {
+    window.open(link, "_blank");
+  }
+
+  // 🏆 TOPPERS
+  function goToToppers() {
+    window.location.href = "toppers.html";
+  }
+</script>
+
+</body>
+</html>
